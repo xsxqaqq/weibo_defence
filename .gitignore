@@ -1,0 +1,13 @@
+# Runtime artifacts
+Practice_lesson_2-main/code/var/
+Practice_lesson_2-main/code/__pycache__/
+Practice_lesson_2-main/code/output*.txt
+
+# Python
+*.pyc
+__pycache__/
+
+# Node
+Practice_lesson_2-main/web/node_modules/
+Practice_lesson_2-main/web/dist/
+

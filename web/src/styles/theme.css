@@ -1,0 +1,28 @@
+/* Global reset-ish */
+* { box-sizing: border-box; }
+html, body, #app { height: 100%; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+  color: #1f2d3d;
+  background: #f5f7fa;
+}
+
+/* Colors & tones inspired by original admin skin */
+:root {
+  --sider-bg: #0d1a26;
+  --sider-active: #1890ff;
+  --header-bg: #ffffff;
+  --card-shadow: 0 6px 20px rgba(0,0,0,.06);
+}
+
+/* Utility */
+.container { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+.page-card { box-shadow: var(--card-shadow); }
+
+/* Tweak Element Plus default radius & density a bit to look compact */
+.el-card { border-radius: 8px; }
+.el-button { border-radius: 6px; }
+.el-input__wrapper { border-radius: 6px; }
+
+
