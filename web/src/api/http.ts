@@ -6,4 +6,6 @@ export const http = axios.create({
   timeout: 20000
 })
 
+export default http
+
 

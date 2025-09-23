@@ -5,6 +5,7 @@ from datetime import datetime
 
 import sqlite3
 from flask import Blueprint, request, jsonify, session
+from harmful_detect import detect_harmful
 
 import choose_quote
 import data_deal
@@ -139,6 +140,26 @@ def api_detect_nudity():
         except Exception:
             pass
 
+@api_bp.route('/detect_harmful', methods=['POST'])
+def api_detect_harmful():
+    data = request.json
+    text = data.get('text')
+    if not text:
+        return jsonify({'error': '缺少微博内容'}), 400
+    result = detect_harmful(text)
+    return jsonify({'result': result})
+
+@api_bp.route('/weibo_list', methods=['GET'])
+def weibo_list():
+    data_file = os.path.join(os.path.dirname(__file__), '../spider_data/data/data.txt')
+    weibo_list = []
+    with open(data_file, encoding='utf-8') as f:
+        lines = f.readlines()
+    for line in lines:
+        if line.startswith('微博内容：'):
+            content = line.replace('微博内容：', '').strip()
+            weibo_list.append({'content': content})
+    return jsonify(weibo_list)
 
 @api_bp.get('/spider_info')
 def api_get_spider_info():
